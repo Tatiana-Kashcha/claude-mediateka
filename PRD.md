@@ -43,6 +43,7 @@ Mediateka is a REST API where a person keeps a private list of books, movies, se
 ### API
 
 20. All API messages are in English.
+21. The API description is available without login at `/docs` (Swagger UI) and `/docs/openapi.yaml` (OpenAPI YAML).
 
 ## Open questions
 
