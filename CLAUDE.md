@@ -6,6 +6,7 @@ REST API for a personal list of books, movies, series and games. Node 24+, Expre
 
 - `PRD.md`: product scope and business rules. Read it before you change media or auth behaviour, add an endpoint or field, or touch a validation rule.
 - `ROADMAP.md`: planned tasks in priority order. Read it when you pick the next task or plan a change.
+- `specs/`: one spec per feature. Read the feature's spec before you plan, implement or review it.
 
 ## Reuse before you add
 
