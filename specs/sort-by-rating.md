@@ -37,8 +37,8 @@ Done when:
 - The filter by type. It is a separate item in `ROADMAP.md`.
 - Search.
 
-## Open questions
+## Decisions
 
-- What are the name of the sort query parameter and its values?
-- Can a client also request the default order (newest first) by an explicit sort value, or is the default only the absence of a sort?
-- Does the list response tell the client which sort was applied, or does the response format stay the same?
+- The sort query parameter is `sort`, with the values `rating_desc` (highest rating first) and `rating_asc` (lowest rating first).
+- The default order (newest first) applies only when `sort` is absent. There is no explicit value for it.
+- The list response format stays the same: it does not say which sort was applied.

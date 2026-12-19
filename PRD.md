@@ -8,7 +8,7 @@ Mediateka is a REST API where a person keeps a private list of books, movies, se
 
 - Accounts: register, log in, log out, get the current user.
 - Media items: create, read, update and delete your own items.
-- List: your items, newest first, paginated, with an optional filter by status.
+- List: your items, newest first or sorted by rating, paginated, with an optional filter by status.
 
 ## Business rules
 
@@ -37,7 +37,7 @@ Mediateka is a REST API where a person keeps a private list of books, movies, se
 
 ### List
 
-18. Sorted by creation date, newest first. No other sort, no filter by type, no search.
+18. By default, sorted by creation date, newest first. A client can ask for a rating sort instead: highest rating first (`sort=rating_desc`) or lowest rating first (`sort=rating_asc`). In both directions, items without a rating come last, and items with the same rating (or without one) are newest first. Any other `sort` value is an error. No other sort, no filter by type, no search.
 19. Page size is 1–100, default 20. A page past the end returns an empty list.
 
 ### API

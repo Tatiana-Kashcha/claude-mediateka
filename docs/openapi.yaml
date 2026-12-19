@@ -193,14 +193,20 @@ paths:
       tags: [media]
       summary: List your items
       description: |
-        Returns your items, newest first, one page at a time. A page past the
-        end returns an empty list. You can filter by status. There is no other
-        sort, no filter by type and no search.
+        Returns your items, one page at a time. A page past the end returns
+        an empty list. You can filter by status.
+
+        By default the items are newest first. With `sort` they are sorted by
+        rating instead: see the `sort` parameter. The sort applies to the
+        whole list before it is split into pages, so `totalItems` and
+        `totalPages` do not depend on it. There is no other sort, no filter by
+        type and no search.
       operationId: listMedia
       security:
         - sessionCookie: []
       parameters:
         - $ref: "#/components/parameters/StatusFilter"
+        - $ref: "#/components/parameters/Sort"
         - $ref: "#/components/parameters/Page"
         - $ref: "#/components/parameters/PerPage"
       responses:
@@ -433,6 +439,24 @@ components:
       description: Return only items with this status.
       schema:
         $ref: "#/components/schemas/MediaStatus"
+    Sort:
+      name: sort
+      in: query
+      required: false
+      description: |
+        Sort by rating. Without this parameter the items are newest first.
+
+        - `rating_desc`: highest rating first.
+        - `rating_asc`: lowest rating first.
+
+        In both directions, items without a rating (`planned`, `in_progress`,
+        or `completed` without a rating) come after all rated items. Items
+        with the same rating, and the items without a rating, are newest
+        first; `rating_asc` does not reverse this order. Any other value
+        returns 400 on `sort`.
+      schema:
+        type: string
+        enum: [rating_desc, rating_asc]
     Page:
       name: page
       in: query
