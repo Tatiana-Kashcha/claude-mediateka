@@ -194,17 +194,20 @@ paths:
       summary: List your items
       description: |
         Returns your items, one page at a time. A page past the end returns
-        an empty list. You can filter by status.
+        an empty list. You can filter by status and by type, separately or
+        together. The filters apply to the whole list before it is split into
+        pages, so `totalItems` and `totalPages` count only the matching items.
 
         By default the items are newest first. With `sort` they are sorted by
         rating instead: see the `sort` parameter. The sort applies to the
         whole list before it is split into pages, so `totalItems` and
-        `totalPages` do not depend on it. There is no other sort, no filter by
-        type and no search.
+        `totalPages` do not depend on it. `sort` combines with both filters.
+        There is no other sort, no other filter and no search.
       operationId: listMedia
       security:
         - sessionCookie: []
       parameters:
+        - $ref: "#/components/parameters/TypeFilter"
         - $ref: "#/components/parameters/StatusFilter"
         - $ref: "#/components/parameters/Sort"
         - $ref: "#/components/parameters/Page"
@@ -432,6 +435,18 @@ components:
         minimum: 1
         maximum: 2147483647
       example: 1
+    TypeFilter:
+      name: type
+      in: query
+      required: false
+      description: |
+        Return only items of this type. Optional: without it the list has
+        items of all types. Takes exactly one value and is case-sensitive.
+        Combines with `status` and `sort`, for example
+        `type=book&status=completed&sort=rating_desc`. Any other value, an
+        empty value, or `type` sent more than once returns 400 on `type`.
+      schema:
+        $ref: "#/components/schemas/MediaType"
     StatusFilter:
       name: status
       in: query
